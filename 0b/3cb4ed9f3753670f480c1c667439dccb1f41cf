@@ -1,0 +1,14 @@
+charts/gitops-runtime/Chart.yaml
+  h_9fd7d1a18c4091 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0b3cb4ed9f3753670f480c1c667439dccb1f41cf",
+  "prompts": {},
+  "humans": {
+    "h_9fd7d1a18c4091": {
+      "author": "Alina <alina.shportiuk@codefresh.io>"
+    }
+  }
+}
