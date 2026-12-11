@@ -16,6 +16,7 @@
 - [Upgrading](#upgrading)
   - [To 0.23.x](#to-023x)
   - [> 0.24.x](#-024x)
+  - [To 0.27.x and later](#to-027x-and-later)
   - [To 0.32.x](#to-032x)
 
 ## Prerequisites
@@ -460,6 +461,38 @@ global:
         svc: argocd-server
         port: 80
       ...
+```
+
+### To 0.27.x and later
+
+#### Argo Events is removed
+
+Argo Events was removed from the runtime in two steps:
+
+- **0.26.x**: the Argo Events resources (`EventBus`, `EventSource`, `Sensor`) were removed from the chart. The Argo Events controller was kept so it could finish deleting them.
+- **0.27.0**: the Argo Events controller and its CRDs were removed from the chart.
+
+> [!WARNING]
+> If these resources are deleted after the controller is gone, nothing removes their finalizers. They stay in the `Terminating` state, and the runtime Application stays `OutOfSync`, with the resources marked as requiring pruning.
+> This can happen when you upgrade from a version earlier than 0.26.0 directly to 0.27.0 or later.
+
+To avoid this, upgrade to the latest 0.26.x first, wait until no `EventBus`, `EventSource` or `Sensor` resources are left in the runtime namespace, and then upgrade further.
+
+If the resources are already stuck, remove their finalizers and delete them:
+
+```shell
+NAMESPACE=<runtime-namespace>
+
+for r in $(kubectl -n "$NAMESPACE" get eventbus,eventsources,sensors -o name); do
+  kubectl -n "$NAMESPACE" patch "$r" --type merge -p '{"metadata":{"finalizers":null}}'
+  kubectl -n "$NAMESPACE" delete "$r" --ignore-not-found
+done
+```
+
+Helm does not delete CRDs. If nothing else in the cluster uses Argo Events, you can delete the CRDs manually:
+
+```shell
+kubectl delete crd eventbus.argoproj.io eventsources.argoproj.io sensors.argoproj.io
 ```
 
 ### To 0.32.x
