@@ -1,0 +1,16 @@
+charts/gitops-runtime/values.yaml
+  h_48b74706cf95a4 162,485,492,706,749
+charts/gitops-runtime/README.md
+  h_48b74706cf95a4 2,552,559,630,722,833
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3b5cc7b5a065bd89c78c7dfddf4419b3877e1e50",
+  "prompts": {},
+  "humans": {
+    "h_48b74706cf95a4": {
+      "author": "Bohdan Pysarenko <bohdan.pisarenko@octopus.com>"
+    }
+  }
+}

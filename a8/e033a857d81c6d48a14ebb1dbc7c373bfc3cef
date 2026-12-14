@@ -1,0 +1,14 @@
+charts/gitops-runtime/README.md
+  h_9fd7d1a18c4091 2,214,227,552,559
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a8e033a857d81c6d48a14ebb1dbc7c373bfc3cef",
+  "prompts": {},
+  "humans": {
+    "h_9fd7d1a18c4091": {
+      "author": "Alina <alina.shportiuk@codefresh.io>"
+    }
+  }
+}

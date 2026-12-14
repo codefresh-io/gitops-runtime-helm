@@ -1,0 +1,48 @@
+CODEOWNERS
+  h_9fd7d1a18c4091 1
+charts/gitops-runtime/Chart.yaml
+  h_9fd7d1a18c4091 2,5,16-21,26,29,33,37,41
+charts/gitops-runtime/README.md
+  h_9fd7d1a18c4091 2,19,64,81,193-194,214,227,287,465-483,535-536,540-541,552,559,630,677,692,722,775-776,833,841
+charts/gitops-runtime/README.md.gotmpl
+  h_9fd7d1a18c4091 19,64,81,196-197,292,470-488
+charts/gitops-runtime/templates/hooks/pre-install/_env.yaml
+  h_9fd7d1a18c4091 25
+charts/gitops-runtime/tests/custom-ca_test.yaml
+  h_9fd7d1a18c4091 14-15
+charts/gitops-runtime/tests/external_argocd_test.yaml
+  h_9fd7d1a18c4091 11-12
+charts/gitops-runtime/tests/gitops-controller-misc_test.yaml
+  h_9fd7d1a18c4091 5-6
+charts/gitops-runtime/tests/gitops-operator-disabled_test.yaml
+  h_9fd7d1a18c4091 1-11
+charts/gitops-runtime/tests/gitops-operator_test.yaml
+  h_9fd7d1a18c4091 6-7
+charts/gitops-runtime/tests/global_constraints_test.yaml
+  h_9fd7d1a18c4091 22-23
+charts/gitops-runtime/values-ha.yaml
+  h_9fd7d1a18c4091 20
+charts/gitops-runtime/values-multi-runtimes-first.yaml
+  h_9fd7d1a18c4091 11
+charts/gitops-runtime/values-multi-runtimes.yaml
+  h_9fd7d1a18c4091 26
+charts/gitops-runtime/values.yaml
+  h_9fd7d1a18c4091 162,270,351,353,472,477,482,485,492,643-644,674,706,749
+docs/RELEASE_GUIDE.md
+  h_9fd7d1a18c4091 25-26,28-29,31,36,38,71-74,78,82,96,100,102-106,112,114,135-136,148-151,279-280,391,408-409,417
+installer-image/Dockerfile
+  h_9fd7d1a18c4091 4,6,14
+tests/component-tests/setup/values/runtime.values.yaml
+  h_9fd7d1a18c4091 15,53-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "12770468dac0ad6ae1ef780acbe99d58b0310ff6",
+  "prompts": {},
+  "humans": {
+    "h_9fd7d1a18c4091": {
+      "author": "Alina <alina.shportiuk@codefresh.io>"
+    }
+  }
+}
