@@ -1,5 +1,5 @@
 ## Codefresh gitops runtime
-![Version: 0.32.3](https://img.shields.io/badge/Version-0.32.3-informational?style=flat-square) ![AppVersion: 0.2.3](https://img.shields.io/badge/AppVersion-0.2.3-informational?style=flat-square)
+![Version: 0.32.4](https://img.shields.io/badge/Version-0.32.4-informational?style=flat-square) ![AppVersion: 0.2.3](https://img.shields.io/badge/AppVersion-0.2.3-informational?style=flat-square)
 
 ## Table of Content
 
@@ -16,6 +16,7 @@
 - [Upgrading](#upgrading)
   - [To 0.23.x](#to-023x)
   - [> 0.24.x](#-024x)
+  - [To 0.27.x and later](#to-027x-and-later)
   - [To 0.32.x](#to-032x)
 
 ## Prerequisites
@@ -211,7 +212,7 @@ We have created a helper utility to resolve this issue:
 The utility is packaged in a container image. Below are instructions on executing the utility using Docker:
 
 ```
-docker run -v <output_dir>:/output quay.io/codefresh/gitops-runtime-private-registry-utils:0.32.3 <local_registry>
+docker run -v <output_dir>:/output quay.io/codefresh/gitops-runtime-private-registry-utils:0.32.4 <local_registry>
 ```
 `output_dir` - is a local directory where the utility will output files. <br>
 `local_registry` - is your local registry where you want to mirror the images to
@@ -224,7 +225,7 @@ The utility will output 4 files into the folder:
 
 For usage with external ArgoCD run the utility with `EXTERNAL_ARGOCD` environment variable set to `true`.
 ```
-docker run -e EXTERNAL_ARGOCD=true  -v <output_dir>:/output quay.io/codefresh/gitops-runtime-private-registry-utils:0.32.3 <local_registry>
+docker run -e EXTERNAL_ARGOCD=true  -v <output_dir>:/output quay.io/codefresh/gitops-runtime-private-registry-utils:0.32.4 <local_registry>
 ```
 
 ## Openshift
@@ -462,6 +463,38 @@ global:
       ...
 ```
 
+### To 0.27.x and later
+
+#### Argo Events is removed
+
+Argo Events was removed from the runtime in two steps:
+
+- **0.26.x**: the Argo Events resources (`EventBus`, `EventSource`, `Sensor`) were removed from the chart. The Argo Events controller was kept so it could finish deleting them.
+- **0.27.0**: the Argo Events controller and its CRDs were removed from the chart.
+
+> [!WARNING]
+> If these resources are deleted after the controller is gone, nothing removes their finalizers. They stay in the `Terminating` state, and the runtime Application stays `OutOfSync`, with the resources marked as requiring pruning.
+> This can happen when you upgrade from a version earlier than 0.26.0 directly to 0.27.0 or later.
+
+To avoid this, upgrade to the latest 0.26.x first, wait until no `EventBus`, `EventSource` or `Sensor` resources are left in the runtime namespace, and then upgrade further.
+
+If the resources are already stuck, remove their finalizers and delete them:
+
+```shell
+NAMESPACE=<runtime-namespace>
+
+for r in $(kubectl -n "$NAMESPACE" get eventbus,eventsources,sensors -o name); do
+  kubectl -n "$NAMESPACE" patch "$r" --type merge -p '{"metadata":{"finalizers":null}}'
+  kubectl -n "$NAMESPACE" delete "$r" --ignore-not-found
+done
+```
+
+Helm does not delete CRDs. If nothing else in the cluster uses Argo Events, you can delete the CRDs manually:
+
+```shell
+kubectl delete crd eventbus.argoproj.io eventsources.argoproj.io sensors.argoproj.io
+```
+
 ### To 0.32.x
 
 #### GitOps operator is disabled by default
@@ -549,14 +582,14 @@ gitops-operator:
 | app-proxy.image-enrichment.serviceAccount.name | string | `"codefresh-image-enrichment-sa"` | Name of the service account to create or the name of the existing one to use |
 | app-proxy.image.pullPolicy | string | `"IfNotPresent"` |  |
 | app-proxy.image.repository | string | `"quay.io/codefresh/cap-app-proxy"` |  |
-| app-proxy.image.tag | string | `"1.4200.0"` |  |
+| app-proxy.image.tag | string | `"1.4203.0"` |  |
 | app-proxy.imagePullSecrets | list | `[]` |  |
 | app-proxy.initContainer.command[0] | string | `"./init.sh"` |  |
 | app-proxy.initContainer.env | object | `{}` |  |
 | app-proxy.initContainer.extraVolumeMounts | list | `[]` | Extra volume mounts for init container |
 | app-proxy.initContainer.image.pullPolicy | string | `"IfNotPresent"` |  |
 | app-proxy.initContainer.image.repository | string | `"quay.io/codefresh/cap-app-proxy-init"` |  |
-| app-proxy.initContainer.image.tag | string | `"1.4200.0"` |  |
+| app-proxy.initContainer.image.tag | string | `"1.4203.0"` |  |
 | app-proxy.initContainer.resources.limits | object | `{}` |  |
 | app-proxy.initContainer.resources.requests.cpu | string | `"0.2"` |  |
 | app-proxy.initContainer.resources.requests.memory | string | `"256Mi"` |  |
@@ -773,7 +806,7 @@ gitops-operator:
 | internal-router.fullnameOverride | string | `"internal-router"` |  |
 | internal-router.image.pullPolicy | string | `"IfNotPresent"` |  |
 | internal-router.image.repository | string | `"docker.io/nginx/nginx-unprivileged"` |  |
-| internal-router.image.tag | string | `"1.31.10-alpine3.24"` |  |
+| internal-router.image.tag | string | `"1.31.11-alpine3.24"` |  |
 | internal-router.imagePullSecrets | list | `[]` |  |
 | internal-router.ipv6 | object | `{"enabled":false}` | For ipv6 enabled clusters switch ipv6 enabled to true |
 | internal-router.nameOverride | string | `""` |  |
