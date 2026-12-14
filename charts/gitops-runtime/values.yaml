@@ -551,7 +551,7 @@ app-proxy:
     # -- Cors settings for app-proxy. This is the list of allowed domains for platform (comma separated).
     cors: "https://g.codefresh.io"
   env:
-    !!merge <<:
+    <<:
       - *otel-config
     # -- Level of logging for app-proxy
     CF_TELEMETRY_LOGS_LEVEL: 'info'
@@ -673,7 +673,7 @@ gitops-operator:
     repository: codefresh/codefresh-gitops-operator
     tag: "0681822"
   env:
-    !!merge <<:
+    <<:
       - *otel-config
     GITOPS_OPERATOR_VERSION: 0.11.1
   serviceAccount:
@@ -842,11 +842,11 @@ redis:
 event-reporters:
   cluster-event-reporter:
     env:
-      !!merge <<:
+      <<:
         - *otel-config
   runtime-event-reporter:
     env:
-      !!merge <<:
+      <<:
         - *otel-config
 # -- Redis-HA subchart replaces custom redis deployment when `redis-ha.enabled=true`
 # Ref: https://github.com/DandyDeveloper/charts/blob/master/charts/redis-ha/values.yaml
