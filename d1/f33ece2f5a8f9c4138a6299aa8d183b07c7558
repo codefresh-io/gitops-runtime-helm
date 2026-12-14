@@ -1,0 +1,14 @@
+charts/gitops-runtime/values.yaml
+  h_51acfbafc7319b 554,676,845,849
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d1f33ece2f5a8f9c4138a6299aa8d183b07c7558",
+  "prompts": {},
+  "humans": {
+    "h_51acfbafc7319b": {
+      "author": "vitaliichyrka <vitalii.chyrka@codefresh.io>"
+    }
+  }
+}
