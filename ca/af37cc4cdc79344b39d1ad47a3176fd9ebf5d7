@@ -1,0 +1,20 @@
+installer-image/Dockerfile
+  h_51acfbafc7319b 3-4,6,14
+charts/gitops-runtime/values.yaml
+  h_51acfbafc7319b 162,472,477,482,485,492,706,749
+charts/gitops-runtime/Chart.yaml
+  h_51acfbafc7319b 5,18,21,26
+charts/gitops-runtime/README.md
+  h_51acfbafc7319b 2,215,228,568-569,573-574,585,592,663,755,866
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "caaf37cc4cdc79344b39d1ad47a3176fd9ebf5d7",
+  "prompts": {},
+  "humans": {
+    "h_51acfbafc7319b": {
+      "author": "vitaliichyrka <vitalii.chyrka@codefresh.io>"
+    }
+  }
+}
