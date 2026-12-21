@@ -671,7 +671,7 @@ gitops-operator:
   image:
     registry: quay.io
     repository: codefresh/codefresh-gitops-operator
-    tag: "0681822"
+    tag: "c4f8d93"
   env:
     <<:
       - *otel-config
