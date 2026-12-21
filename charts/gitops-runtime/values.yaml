@@ -159,7 +159,7 @@ global:
     image:
       registry: quay.io
       repository: codefresh/cf-argocd-extras
-      tag: "63b5449"
+      tag: "ff42e69"
     nodeSelector: {}
     tolerations: []
     affinity: {}
@@ -469,27 +469,27 @@ app-proxy:
         reportImage:
           registry: quay.io
           repository: codefreshplugins/argo-hub-codefresh-csdp-report-image-info
-          tag: 1.1.38
+          tag: 1.1.39
         # Git enrichment task image
         gitEnrichment:
           registry: quay.io
           repository: codefreshplugins/argo-hub-codefresh-csdp-image-enricher-git-info
-          tag: 1.1.38
+          tag: 1.1.39
         # Jira enrichment task image
         jiraEnrichment:
           registry: quay.io
           repository: codefreshplugins/argo-hub-codefresh-csdp-image-enricher-jira-info
-          tag: 1.1.38
+          tag: 1.1.39
   image:
     repository: quay.io/codefresh/cap-app-proxy
-    tag: 1.4203.0
+    tag: 1.4206.0
     pullPolicy: IfNotPresent
   # -- Extra volume mounts for main container
   extraVolumeMounts: []
   initContainer:
     image:
       repository: quay.io/codefresh/cap-app-proxy-init
-      tag: 1.4203.0
+      tag: 1.4206.0
       pullPolicy: IfNotPresent
     command:
       - ./init.sh
@@ -671,7 +671,7 @@ gitops-operator:
   image:
     registry: quay.io
     repository: codefresh/codefresh-gitops-operator
-    tag: "0681822"
+    tag: "c4f8d93"
   env:
     <<:
       - *otel-config
@@ -703,7 +703,7 @@ argo-gateway:
   image:
     registry: quay.io
     repository: codefresh/cf-argocd-extras
-    tag: "63b5449"
+    tag: "ff42e69"
   nodeSelector: {}
   tolerations: []
   affinity: {}
@@ -746,7 +746,7 @@ redis-secret-init:
   image:
     registry: docker.io
     repository: alpine/kubectl
-    tag: 1.37.3
+    tag: 1.37.4
   nodeSelector: {}
   tolerations: []
   affinity: {}
