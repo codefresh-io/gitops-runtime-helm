@@ -2,7 +2,7 @@ apiVersion: v2
 appVersion: 0.2.3
 description: A Helm chart for Codefresh gitops runtime
 name: gitops-runtime
-version: 0.32.4
+version: 0.32.5
 home: https://github.com/codefresh-io/gitops-runtime-helm
 icon: https://avatars1.githubusercontent.com/u/11412079?v=3
 keywords:
@@ -15,15 +15,15 @@ annotations:
   artifacthub.io/alternativeName: "codefresh-gitops-runtime"
   artifacthub.io/changes: |-
     - kind: changed
-      description: 'Release 0.32.4'
+      description: 'Release 0.32.5'
       links:
        - name: 'Release notes'
-         url: 'https://github.com/codefresh-io/gitops-runtime-helm/releases/tag/0.32.4'
+         url: 'https://github.com/codefresh-io/gitops-runtime-helm/releases/tag/0.32.5'
 dependencies:
   - name: argo-cd
     repository: https://argoproj.github.io/argo-helm
     condition: argo-cd.enabled
-    version: 10.17.2
+    version: 10.20.12
   - name: argo-workflows
     repository: https://codefresh-io.github.io/argo-helm
     version: 0.45.29-v3.6.7-cap-CF-23509
