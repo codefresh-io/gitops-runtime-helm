@@ -1,0 +1,18 @@
+charts/gitops-runtime/values.yaml
+  h_edacc0155fac2e 485,492,747-749
+charts/gitops-runtime/Chart.yaml
+  h_edacc0155fac2e 5,18,21
+charts/gitops-runtime/README.md
+  h_edacc0155fac2e 2,215,228,585,592,866
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "50844c3e51ee48d80e4f837cc4c7e3c84c5801c4",
+  "prompts": {},
+  "humans": {
+    "h_edacc0155fac2e": {
+      "author": "Zhenya Tikhonov <masontikhonov@gmail.com>"
+    }
+  }
+}
