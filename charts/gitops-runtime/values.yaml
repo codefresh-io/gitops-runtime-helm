@@ -482,14 +482,14 @@ app-proxy:
           tag: 1.1.39
   image:
     repository: quay.io/codefresh/cap-app-proxy
-    tag: 1.4206.0
+    tag: 1.4207.0
     pullPolicy: IfNotPresent
   # -- Extra volume mounts for main container
   extraVolumeMounts: []
   initContainer:
     image:
       repository: quay.io/codefresh/cap-app-proxy-init
-      tag: 1.4206.0
+      tag: 1.4207.0
       pullPolicy: IfNotPresent
     command:
       - ./init.sh
@@ -744,9 +744,9 @@ argo-gateway:
 # -- Enable hook job to create redis secret
 redis-secret-init:
   image:
-    registry: docker.io
-    repository: alpine/kubectl
-    tag: 1.37.4
+      registry: quay.io
+      repository: codefresh/kubectl
+      tag: 1.38.0-cf-1
   nodeSelector: {}
   tolerations: []
   affinity: {}
