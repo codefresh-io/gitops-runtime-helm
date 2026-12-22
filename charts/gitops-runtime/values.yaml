@@ -744,9 +744,9 @@ argo-gateway:
 # -- Enable hook job to create redis secret
 redis-secret-init:
   image:
-      registry: quay.io
-      repository: codefresh/kubectl
-      tag: 1.38.0-cf-1
+    registry: quay.io
+    repository: codefresh/kubectl
+    tag: 1.38.0-cf-1
   nodeSelector: {}
   tolerations: []
   affinity: {}
