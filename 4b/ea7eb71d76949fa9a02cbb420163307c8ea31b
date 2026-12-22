@@ -1,0 +1,14 @@
+charts/gitops-runtime/values.yaml
+  h_edacc0155fac2e 747-749
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4bea7eb71d76949fa9a02cbb420163307c8ea31b",
+  "prompts": {},
+  "humans": {
+    "h_edacc0155fac2e": {
+      "author": "Zhenya Tikhonov <masontikhonov@gmail.com>"
+    }
+  }
+}
